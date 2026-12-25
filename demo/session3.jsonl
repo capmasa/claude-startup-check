@@ -1,0 +1,14 @@
+{"message": {"content": [{"type": "tool_use", "id": "demo15", "name": "Bash", "input": {"command": "git status"}}]}}
+{"message": {"content": [{"type": "tool_result", "tool_use_id": "demo15", "is_error": false, "content": "clean"}]}}
+{"message": {"content": [{"type": "tool_use", "id": "demo16", "name": "Bash", "input": {"command": "python3 -m pytest 2>&1 | tail -5"}}]}}
+{"message": {"content": [{"type": "tool_result", "tool_use_id": "demo16", "is_error": false, "content": "2 failed, 71 passed in 1.20s"}]}}
+{"message": {"content": [{"type": "tool_use", "id": "demo17", "name": "Bash", "input": {"command": "python3 -m pytest 2>&1 | tail -30"}}]}}
+{"message": {"content": [{"type": "tool_result", "tool_use_id": "demo17", "is_error": false, "content": "2 failed, 71 passed in 1.18s"}]}}
+{"message": {"content": [{"type": "tool_use", "id": "demo18", "name": "Edit", "input": {"file_path": "cart.py"}}]}}
+{"message": {"content": [{"type": "tool_result", "tool_use_id": "demo18", "is_error": false, "content": "ok"}]}}
+{"message": {"content": [{"type": "tool_use", "id": "demo19", "name": "Bash", "input": {"command": "python3 -m pytest 2>&1 | tail -5"}}]}}
+{"message": {"content": [{"type": "tool_result", "tool_use_id": "demo19", "is_error": false, "content": "73 passed in 1.17s"}]}}
+{"message": {"content": [{"type": "tool_use", "id": "demo20", "name": "Bash", "input": {"command": "npx tsc --noEmit"}}]}}
+{"message": {"content": [{"type": "tool_result", "tool_use_id": "demo20", "is_error": false, "content": ""}]}}
+{"message": {"content": [{"type": "tool_use", "id": "demo21", "name": "Bash", "input": {"command": "git add -A && git commit -m x"}}]}}
+{"message": {"content": [{"type": "tool_result", "tool_use_id": "demo21", "is_error": false, "content": "done"}]}}
