@@ -12,7 +12,7 @@ We wanted to know what makes a whole task cheaper, not just one command's output
 ## Setup
 
 - Claude Code 2.1.346, Claude Sonnet 5.5, one Mac, subscription login, new session per run, up to 4 runs at once
-- Small synthetic repositories, each with an automatic pass/fail check: a noisy test suite with 2 failures, tracing a call through 36 modules, updating a task queue by written rules, implementing a detailed spec against 14 hidden checks, and others
+- Small synthetic repositories, each with an automatic pass/fail check: a noisy test suite with 2 failures, tracing a call through 36 files, updating a task queue by written rules, implementing a detailed spec against 14 hidden checks, and others
 - 3 runs per condition unless noted. "Cost" is what Claude Code reports at API prices, not a bill
 - "Normal" is this computer's real setup, with 43 skills and 8 MCP servers. Yours will differ
 
@@ -28,7 +28,7 @@ Three tasks done one after another in one session:
 
 That is 63% fewer tokens and 37% lower cost, with no real change in time. Most of the removed tokens were cheap cache reads, which is why cost falls less than tokens.
 
-**This will not carry over to long sessions.** We also counted one developer's local history: 115 transcripts, 58 of them subagents. The transcripts were totalled on that computer, and only totals are shown here. Everything loaded at startup, including the request itself, was 11.8% of usage weighted by price. If nothing else about the session changed, that would be the most a smaller startup could remove, and you can't remove all of it. (These totals are not in the CSV.)
+**Do not expect the same percentage in long sessions.** We also counted one developer's local history: 115 transcripts, 58 of them subagents. The transcripts were totalled on that computer, and only totals are shown here. Everything loaded at startup, including the request itself, was 8.8% of usage weighted by price. If nothing else about the session changed, that would be the most a smaller startup could remove, and you can't remove all of it. (These totals are not in the CSV.)
 
 ## 2. The quiet failure
 
@@ -74,6 +74,15 @@ The task-queue job, 5 runs each in one batch, all passed:
 
 Fewer tokens, but 11% higher cost, because more of them were new cache writes. The likely cause: a tool list without `ToolSearch` makes Claude Code load every MCP tool in full, as [others have reported](https://github.com/anthropics/claude-code/issues/106413). Add `--strict-mcp-config`.
 
+### Before you drop MCP servers
+
+`--strict-mcp-config` ignores the MCP servers you have configured, except those passed with `--mcp-config` (a built-in one may remain).
+
+- **Work that only an MCP server can do stops working**: an internal database, tickets, a browser. None of our tasks needed MCP, so "it still passed" says nothing about jobs that do
+- **Check whether a skill or `CLAUDE.md` assumes an MCP tool.** Keeping the skill does not help if the tool it calls is gone. We did not measure whether Claude warns you or quietly works around it
+- **It is not all or nothing.** Pass a file with only the servers the job needs: `--strict-mcp-config --mcp-config ./needed-mcp.json`. Where a company manages MCP centrally (`managed-mcp.json`), this can be an error
+- `--setting-sources project` is a separate switch. It also drops your personal `CLAUDE.md`, hooks and permission settings, and the project's `local` settings. Move any safety rule that lives only there into the project first
+
 ## 5. Going back to an earlier conversation
 
 A small follow-up question, minutes after the first task (cache still warm), 3 runs each. Preparation is included.
@@ -85,7 +94,7 @@ A small follow-up question, minutes after the first task (cache still warm), 3 r
 | Write a handover note, then a new session | $0.079 | 3/3 |
 | New session, no note | $0.107 | 0/3 |
 
-For a short, warm conversation, just resume it. We did not test after the cache expires, when resuming gets much more expensive. One trap when measuring: the cost reported after `--resume` includes the earlier conversation.
+For a short, warm conversation, resuming was the cheapest in our test. **We did not test after the cache expires.** By list price, rewriting the cache costs 25 to 40 times as much per token as reading it (Sonnet 5.5), so resuming a long conversation may well lose its advantage; we do not know where the crossover is. One trap when measuring: the cost reported after `--resume` includes the earlier conversation.
 
 ## Limits
 
@@ -101,3 +110,7 @@ python3 startup.py
 ```
 
 About 10 seconds, no model call, no settings changed. Before you switch, compare answers with `--compare` and a read-only prompt like your real job (it runs twice and uses your plan). If your result disagrees with ours, [we would like to see the numbers](https://github.com/capmasa/claude-startup-check/issues/new?template=numbers.yml).
+
+## Corrections
+
+- 2026-12-25: the startup share of our local history is 8.8%, not 11.8%. We had priced cache reads at 0.1x input; the models used charge 0.05x. Per-run costs come from Claude Code itself and are unaffected. The sentence about resuming after the cache expires was also softened, because we did not measure it.
