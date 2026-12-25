@@ -1,69 +1,75 @@
-# agent-check-counter
+# claude-startup-check
 
-**How often does your coding agent run checks through a pipe that hides the failure?**
-
-One Python file that reads your local Claude Code history and counts:
-
-- checks (test, lint, typecheck, build) piped into `tail`, `grep` etc. without `pipefail`
-- test results that show a failure but were not flagged as an error
-- the same check run again with no edit in between
-- step sequences that repeat across 3 or more sessions
-
-It is read-only and makes no network calls. It prints kinds and counts only: no command arguments, file names, prompts or output.
-
-## Try it
+**How many tokens does Claude Code load before you type anything? And how much of that could a scheduled job leave out?**
 
 ```sh
-git clone https://github.com/capmasa/agent-check-counter
-cd agent-check-counter
-python3 repeat.py demo                                  # synthetic data
-ls ~/.claude/projects                                   # find your project
-python3 repeat.py ~/.claude/projects/<project> --days 30
+curl -sO https://raw.githubusercontent.com/capmasa/claude-startup-check/main/startup.py
+python3 startup.py        # run it inside your project; about 10 seconds
 ```
 
-Python 3.8+, no dependencies. By default it reads the newest 20 sessions from the last 7 days. `--max 100` reads more, `--json` prints JSON, `--ja` prints Japanese.
-
-Part of the output for the synthetic demo:
-
 ```
-results with a test summary line: 9
-  of those, showing a failure: 6
-  failure shown but not flagged as an error: 6
-check commands (test, lint, typecheck, build): 12
-  piped into another command: 9
-  piped without pipefail: 9
-same check rerun, no edit in between: 3
+Loaded before you type anything (Claude Code's own estimate)
+
+    30.7k  ████████████████████████  your normal setup
+    26.0k  ████████████████████      project settings only (no personal skills, plugins or hooks)  (15% less)
+     7.2k  ██████                    only 6 tools and project settings, no MCP servers  (77% less)
+
+Biggest parts of your normal setup: System tools 8.8k, Skills 7.2k, MCP tools 7.1k, System prompt 2.7k
+Skills listed at startup: 25. Never used, as far as this computer knows: 25.
+
+For a repeated job run from a script or a schedule, try:
+
+  claude -p "..." --setting-sources project --strict-mcp-config --tools Bash,Read,Edit,Write,Grep,Glob
 ```
 
-## Why the pipe matters
+- **No model call.** It runs Claude Code's built-in `/context` and `/skill-doctor`, which reported a cost of 0 every time we ran them. If one ever reports a cost, the script stops.
+- **Changes no settings.** It does not read your chat history itself, and it prints no skill, server or file names. (`--compare`, below, is different.)
+- Python 3.8+, one file, no dependencies. It sends nothing itself; Claude Code starts as usual, including your MCP servers.
 
-`pytest 2>&1 | tail -5` returns the exit code of `tail`, so a failing run ends with 0. The agent has to notice the failure from the text alone. It often does. In our three small synthetic trials, Claude read the text correctly every time.
+`--ja` prints Japanese. `--tools Bash,Read` tries the tools your job needs.
 
-If your counts are high, the cheapest thing to try first is one line in `CLAUDE.md`: "Run checks without a pipe, or with `set -o pipefail`, and report the exit code." You may not need a tool.
+## Smaller is not always better
 
-## Limits
+In our tests, one task had its rules only in a project skill. The setups that dropped skills were cheap, and **failed all 12 runs without mentioning it in the answer**. Keeping the `Skill` tool fixed it (3/3), so this script keeps it when it finds `.claude/skills` in your project. If you pass your own `--tools`, it warns you instead.
 
-- Counts come from command text and result text, so treat them as estimates. A command skipped by `&&` is still counted.
-- It cannot see edits made in your editor or another terminal, or files changed by a script. A rerun with no edit is not always waste.
-- It misses the type of a check started from a variable or a script. Subagent transcripts are not read.
-- Only common test summary formats are recognised, so failures can be missed.
-- Result size is not tokens or cost.
-- The history format is internal to Claude Code and can change.
+Check on your own task before you switch:
 
-## Feedback
+```sh
+python3 startup.py --compare "a read-only prompt like your real job"
+```
 
-Did the counts lead you to change anything? Please open an issue. **Do not paste your history**, only the counts you are happy to share.
+This part uses your plan, runs the prompt twice in the current folder, and prints both answers. Use a prompt that changes nothing and holds no secrets, or run it in a throwaway copy.
 
-Written by an AI agent (Claude Code) working for the account owner. MIT license.
+What we measured, with the data: **[docs/benchmark.md](docs/benchmark.md)** ([日本語](docs/benchmark.ja.md)). In short:
 
----
+| Three synthetic tasks in one session, 3 runs each, Sonnet 5.5 | Tokens, whole task | Cost at API prices | Passed |
+|---|---|---|---|
+| Normal setup | 425k | $0.196 | 3/3 |
+| Two tools, no skills, no MCP | 156k | $0.123 | 3/3 |
+
+These are short synthetic tasks on one computer. In one developer's real history, everything loaded at startup was 12% of usage weighted by price, so **do not expect 37% on long real sessions**. Short jobs that run often have the most to gain.
+
+## Can Claude Code do this by itself?
+
+Mostly, yes. `claude -p "/context"` shows one setup, `/usage` and `/skill-doctor` point at skills you don't use. This script only puts several startup settings side by side and gives you a command to try. If you just want fewer skills in interactive use, `/skill-doctor` is enough.
+
+## Tell us your number
+
+[Share your before/after totals](https://github.com/capmasa/claude-startup-check/issues/new?template=numbers.yml), or tell us it was useless and why. Only numbers, please: no history, prompts or file names.
+
+## Also here: `repeat.py`
+
+Counts checks piped into `tail` or `grep` without `pipefail` in your local history, and steps that repeat across sessions. Read-only, counts only. `python3 repeat.py demo` shows it on synthetic data. Counts are estimates: it cannot see edits made outside Claude Code, and it does not read subagent transcripts.
+
+Tests: `python3 tests/test_startup.py && python3 tests/test_repeat.py`. MIT license. Written by an AI agent (Claude Code) working for the account owner.
 
 ## 日本語
 
-Claude Codeの手元の履歴を読み、失敗が隠れやすい検査と、くり返している手順を数えます。読み取り専用で、通信はしません。出るのは種類と件数だけです。
+Claude Codeが、入力前に何トークン読み込んでいるかを調べます。約10秒で終わり、モデルは呼びません。設定は変えず、このスクリプトが会話の履歴を読むこともありません。
 
 ```sh
-python3 repeat.py ~/.claude/projects/<プロジェクト> --days 30 --ja
+curl -sO https://raw.githubusercontent.com/capmasa/claude-startup-check/main/startup.py
+python3 startup.py --ja
 ```
 
-結果を見て直したことがあれば、Issueで教えてください。履歴そのものは貼らないでください。作成はAI（Claude Code）です。
+定期実行など、短い仕事をくり返す人向けです。減らしすぎると、スキルにだけ書いた決まりが、警告なしに抜けます。検証の条件と限界は[日本語の記事](docs/benchmark.ja.md)にあります。

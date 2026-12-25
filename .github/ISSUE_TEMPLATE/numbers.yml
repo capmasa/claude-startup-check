@@ -1,0 +1,21 @@
+name: Share your numbers / 数字を共有
+description: What did startup.py show? Numbers only. / 数字だけを書いてください
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "Please don't paste history, prompts or file names. / 履歴・依頼文・ファイル名は貼らないでください。"
+  - type: input
+    id: before
+    attributes: {label: "Normal setup, tokens / 普段の設定"}
+  - type: input
+    id: after
+    attributes: {label: "Leaner setup, tokens / 減らした設定"}
+  - type: dropdown
+    id: used
+    attributes:
+      label: "Did you change anything? / 設定を変えましたか"
+      options: ["Yes, and still using it / 変えて使い続けている", "Yes, but went back / 変えたが戻した", "Not yet / まだ", "No, not useful / 役に立たなかった"]
+  - type: textarea
+    id: why
+    attributes: {label: "What got in the way, or what broke? / 困ったこと、壊れたこと"}

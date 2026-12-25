@@ -1,0 +1,262 @@
+batch,task,condition,run,passed,seconds,turns,input,cache_write,cache_read,output,usd_at_api_prices
+results,fix,"project settings, no MCP",1,1,11,6,12,11926,115794,772,0.06703
+results,fix,A + one CLAUDE.md line,1,1,10,6,12,11444,114610,766,0.06492
+results,fix,A + RTK 1.4.0 shell hook,1,1,11,6,12,11775,115838,806,0.06677
+results,fix,A + our prototype,1,1,13,8,14,12326,138971,1097,0.0742
+results,fix,normal,1,1,14,9,16,20424,215783,1242,0.11573
+results,fix,"A + --tools Bash,Edit --disable-slash-commands",1,1,10,6,12,10139,41103,715,0.05184
+results,trace,"project settings, no MCP",1,1,18,9,10,13568,92924,2032,0.0839
+results,trace,A + one CLAUDE.md line,1,1,20,9,16,14989,159224,1916,0.09507
+results,trace,A + RTK 1.4.0 shell hook,1,1,21,12,12,11709,110897,2426,0.08221
+results,trace,A + our prototype,1,1,21,12,12,16160,111560,2422,0.10004
+results,trace,normal,1,1,22,13,12,19860,150047,2474,0.11921
+results,trace,"A + --tools Bash,Edit --disable-slash-commands",1,1,13,7,14,10592,58963,1152,0.05981
+results,ops,"project settings, no MCP",1,1,17,7,12,10482,110799,1837,0.0714
+results,ops,A + one CLAUDE.md line,1,1,16,6,10,10633,90267,1724,0.06882
+results,ops,A + RTK 1.4.0 shell hook,1,1,17,6,10,10519,89350,1814,0.06917
+results,ops,A + our prototype,1,1,15,6,10,10330,89878,1280,0.06313
+results,ops,normal,1,1,16,6,10,18797,120175,1661,0.10384
+results,ops,"A + --tools Bash,Edit --disable-slash-commands",1,1,14,5,10,5503,29199,1367,0.03862
+results,fix,"project settings, no MCP",2,1,9,6,12,11316,114408,726,0.06399
+results,fix,A + one CLAUDE.md line,2,1,12,6,12,11801,115890,829,0.06711
+results,fix,A + RTK 1.4.0 shell hook,2,1,16,9,16,12234,161412,1257,0.07768
+results,fix,A + our prototype,2,1,15,9,16,12032,159956,1179,0.07595
+results,fix,normal,2,1,15,9,16,20362,215407,1189,0.11491
+results,fix,"A + --tools Bash,Edit --disable-slash-commands",2,1,11,6,12,7388,43849,723,0.04119
+results,trace,"project settings, no MCP",2,1,19,10,14,10933,129285,2173,0.07842
+results,trace,A + one CLAUDE.md line,2,1,22,13,12,11512,111192,2470,0.08189
+results,trace,A + RTK 1.4.0 shell hook,2,1,21,13,12,11148,110882,2375,0.07945
+results,trace,A + our prototype,2,1,13,5,10,14716,87777,1107,0.07873
+results,trace,normal,2,1,22,13,12,21781,155340,2593,0.12861
+results,trace,"A + --tools Bash,Edit --disable-slash-commands",2,1,14,7,14,11406,61934,1337,0.06522
+results,ops,"project settings, no MCP",2,1,15,6,10,10384,89596,1656,0.06708
+results,ops,A + one CLAUDE.md line,2,1,17,7,12,10235,110143,1776,0.06974
+results,ops,A + RTK 1.4.0 shell hook,2,1,16,6,10,9982,88609,1799,0.0668
+results,ops,A + our prototype,2,1,14,6,10,10083,89359,1301,0.0623
+results,ops,normal,2,1,16,6,10,18903,120352,1711,0.10478
+results,ops,"A + --tools Bash,Edit --disable-slash-commands",2,1,15,5,10,5828,29976,1428,0.04061
+results,fix,"project settings, no MCP",3,1,9,5,10,11507,92985,669,0.06204
+results,fix,A + one CLAUDE.md line,3,1,11,6,12,11527,114698,792,0.06552
+results,fix,A + RTK 1.4.0 shell hook,3,1,13,8,14,12315,138960,1079,0.07397
+results,fix,A + our prototype,3,1,12,6,12,11368,114495,737,0.06432
+results,fix,normal,3,1,13,8,14,20252,184664,1190,0.1114
+results,fix,"A + --tools Bash,Edit --disable-slash-commands",3,1,10,5,10,6970,33953,714,0.03844
+results,trace,"project settings, no MCP",3,1,17,9,12,18956,120620,1786,0.10577
+results,trace,A + one CLAUDE.md line,3,1,22,13,12,16889,111865,2680,0.10557
+results,trace,A + RTK 1.4.0 shell hook,3,1,25,13,12,12395,111663,2940,0.09017
+results,trace,A + our prototype,3,1,16,8,14,15534,135466,1545,0.09116
+results,trace,normal,3,1,20,12,12,20358,150345,2413,0.12062
+results,trace,"A + --tools Bash,Edit --disable-slash-commands",3,1,13,5,10,10949,29911,1339,0.0602
+results,ops,"project settings, no MCP",3,1,18,7,12,11075,110364,1753,0.07289
+results,ops,A + one CLAUDE.md line,3,1,15,6,10,10305,89630,1589,0.06609
+results,ops,A + RTK 1.4.0 shell hook,3,1,16,6,10,10849,90370,1702,0.06947
+results,ops,A + our prototype,3,1,15,6,10,10102,89396,1316,0.06253
+results,ops,normal,3,1,17,6,10,18846,120017,1806,0.10547
+results,ops,"A + --tools Bash,Edit --disable-slash-commands",3,1,15,5,10,5748,29593,1448,0.04045
+parts,ops,normal + --strict-mcp-config,1,1,16,6,10,15351,109201,1624,0.08858
+parts,ops,normal + --disable-slash-commands,1,1,15,6,10,21899,76335,1569,0.11094
+parts,ops,normal + --tools (6 tools),1,1,17,5,10,24157,96209,1703,0.1233
+parts,ops,normal + strict + no skills + 6 tools,1,1,13,5,10,5296,42032,1155,0.03696
+parts,ops,normal + --strict-mcp-config,2,1,16,6,10,15064,108922,1681,0.08798
+parts,ops,normal + --disable-slash-commands,2,1,16,6,10,11244,86784,1634,0.07001
+parts,ops,normal + --tools (6 tools),2,1,16,5,10,23584,95736,1606,0.11999
+parts,ops,normal + strict + no skills + 6 tools,2,1,15,6,10,5783,42763,1657,0.044
+parts,ops,normal + --strict-mcp-config,3,1,14,5,10,15011,108681,1405,0.08498
+parts,ops,normal + --disable-slash-commands,3,1,16,6,10,11163,86657,1704,0.07038
+parts,ops,normal + --tools (6 tools),3,1,17,5,10,23744,95790,1712,0.12169
+parts,ops,normal + strict + no skills + 6 tools,3,1,15,5,10,5906,43185,1526,0.04322
+skill,skill,"project settings, no MCP",1,1,13,6,12,13188,90784,1120,0.07305
+skill,skill,"A + --tools Bash,Edit --disable-slash-commands",1,1,15,5,10,8746,34856,1568,0.05417
+skill,skill,"project settings, no MCP",2,1,17,7,14,10702,109585,1556,0.06935
+skill,skill,"A + --tools Bash,Edit --disable-slash-commands",2,1,16,5,10,7794,33084,1753,0.05203
+skill,skill,"project settings, no MCP",3,1,16,7,14,10585,109110,1437,0.06765
+skill,skill,"A + --tools Bash,Edit --disable-slash-commands",3,1,18,6,12,8171,43278,1855,0.05559
+long,long,normal,1,1,35,12,24,31544,393639,3634,0.20193
+long,long,"project settings, no MCP",1,1,38,13,26,22621,320226,3899,0.16155
+long,long,"A + --tools Bash,Edit --disable-slash-commands",1,1,34,12,22,19349,142421,3613,0.12781
+long,long,normal,2,1,35,13,26,28902,420037,3531,0.19297
+long,long,"project settings, no MCP",2,1,30,11,22,25712,278224,3303,0.16374
+long,long,"A + --tools Bash,Edit --disable-slash-commands",2,1,36,14,22,15671,137624,3919,0.11568
+long,long,normal,3,1,31,13,22,31797,360259,3070,0.19396
+long,long,"project settings, no MCP",3,1,32,11,22,23673,269155,3544,0.15709
+long,long,"A + --tools Bash,Edit --disable-slash-commands",3,1,35,15,20,18427,122739,4057,0.12659
+five,c1,"project settings, no MCP",1,1,7,4,8,8426,67685,431,0.0448
+five,c1,A + one CLAUDE.md line,1,1,9,6,8,8991,68424,849,0.05131
+five,c1,"A + --tools Bash,Edit --disable-slash-commands",1,1,7,4,8,3935,20971,507,0.02292
+five,c3,"project settings, no MCP",1,1,11,7,12,11436,114175,880,0.06599
+five,c3,A + one CLAUDE.md line,1,1,12,7,14,11887,138233,948,0.07088
+five,c3,"A + --tools Bash,Edit --disable-slash-commands",1,1,11,8,14,8042,55450,967,0.04741
+five,c4,"project settings, no MCP",1,1,9,6,8,9529,68750,923,0.05424
+five,c4,A + one CLAUDE.md line,1,1,13,8,12,11482,112768,1152,0.06875
+five,c4,"A + --tools Bash,Edit --disable-slash-commands",1,1,10,6,12,6439,39774,787,0.03763
+five,c5,"project settings, no MCP",1,1,18,8,12,10559,109347,1389,0.06708
+five,c5,A + one CLAUDE.md line,1,1,16,8,12,10480,110593,1530,0.0683
+five,c5,"A + --tools Bash,Edit --disable-slash-commands",1,1,10,5,10,5125,28484,757,0.03094
+five,c1,"project settings, no MCP",2,1,11,6,8,9188,68634,1084,0.05447
+five,c1,A + one CLAUDE.md line,2,1,11,5,8,9023,68344,981,0.05275
+five,c1,"A + --tools Bash,Edit --disable-slash-commands",2,1,7,4,8,4309,20794,481,0.02414
+five,c3,"project settings, no MCP",2,1,10,7,12,12813,117306,769,0.0707
+five,c3,A + one CLAUDE.md line,2,1,12,7,12,12093,115636,948,0.06944
+five,c3,"A + --tools Bash,Edit --disable-slash-commands",2,1,17,10,18,9989,82595,1316,0.06141
+five,c4,"project settings, no MCP",2,1,8,4,8,9139,68041,518,0.04856
+five,c4,A + one CLAUDE.md line,2,1,10,6,8,9698,68741,894,0.05462
+five,c4,"A + --tools Bash,Edit --disable-slash-commands",2,1,10,5,10,5775,29804,611,0.03221
+five,c5,"project settings, no MCP",2,1,12,7,10,9913,89564,1118,0.05981
+five,c5,A + one CLAUDE.md line,2,1,10,5,10,9498,87927,864,0.05544
+five,c5,"A + --tools Bash,Edit --disable-slash-commands",2,1,11,6,12,5691,36998,827,0.03476
+five,c1,"project settings, no MCP",3,1,11,6,8,9140,68561,1045,0.05388
+five,c1,A + one CLAUDE.md line,3,1,7,4,8,8379,67588,494,0.04523
+five,c1,"A + --tools Bash,Edit --disable-slash-commands",3,1,8,5,10,4599,28384,600,0.02725
+five,c3,"project settings, no MCP",3,1,11,7,12,11931,115517,823,0.06753
+five,c3,A + one CLAUDE.md line,3,1,11,7,12,12053,115597,916,0.06896
+five,c3,"A + --tools Bash,Edit --disable-slash-commands",3,1,15,10,18,11797,89307,1297,0.06912
+five,c4,"project settings, no MCP",3,1,9,5,10,9982,89026,690,0.05575
+five,c4,A + one CLAUDE.md line,3,1,13,7,10,10062,89700,1277,0.06201
+five,c4,"A + --tools Bash,Edit --disable-slash-commands",3,1,10,5,10,5587,29790,718,0.03253
+five,c5,"project settings, no MCP",3,1,12,7,10,9873,89536,1114,0.05961
+five,c5,A + one CLAUDE.md line,3,1,11,5,10,9446,87877,855,0.05514
+five,c5,"A + --tools Bash,Edit --disable-slash-commands",3,1,9,5,10,4325,27970,715,0.02727
+hard,h1,normal,1,1,11,4,8,18203,90568,1001,0.09189
+hard,h1,"project settings, no MCP",1,1,10,5,10,9299,88007,832,0.05434
+hard,h1,"A + --tools Bash,Edit --disable-slash-commands",1,1,10,5,10,4879,28674,841,0.03081
+hard,h1,normal + claude-lean 0.3.10 settings (web-search hook left out),1,1,13,5,10,23777,86551,1276,0.11654
+hard,h1,tomahawkeer/claude-lean flags and env + 4 tools,1,1,9,5,10,6835,22993,753,0.03719
+hard,h1,--safe-mode,1,1,10,5,10,8082,83868,787,0.0486
+hard,h2,normal,1,1,7,5,6,16597,61916,743,0.08002
+hard,h2,"project settings, no MCP",1,1,7,5,8,8179,48295,723,0.04479
+hard,h2,"A + --tools Bash,Edit --disable-slash-commands",1,0,5,2,4,2972,8281,372,0.01644
+hard,h2,normal + claude-lean 0.3.10 settings (web-search hook left out),1,1,7,5,6,12138,50896,773,0.06138
+hard,h2,tomahawkeer/claude-lean flags and env + 4 tools,1,0,4,2,4,897,9084,290,0.0074
+hard,h2,--safe-mode,1,0,5,2,4,5376,29630,374,0.02822
+hard,h3,normal,1,1,23,7,10,19005,119893,2860,0.11663
+hard,h3,"project settings, no MCP",1,1,22,7,10,10565,89350,2806,0.07927
+hard,h3,"A + --tools Bash,Edit --disable-slash-commands",1,1,16,4,8,4897,21434,1914,0.04089
+hard,h3,normal + claude-lean 0.3.10 settings (web-search hook left out),1,1,19,6,8,14178,74138,2334,0.08748
+hard,h3,tomahawkeer/claude-lean flags and env + 4 tools,1,1,15,4,8,3298,20938,2318,0.03848
+hard,h3,--safe-mode,1,1,21,6,8,8093,67493,2559,0.06473
+hard,h1,normal,2,1,9,5,10,17558,118317,761,0.08969
+hard,h1,"project settings, no MCP",2,1,11,5,10,10065,89716,1144,0.06069
+hard,h1,"A + --tools Bash,Edit --disable-slash-commands",2,1,9,5,10,4749,28292,798,0.02983
+hard,h1,normal + claude-lean 0.3.10 settings (web-search hook left out),2,1,13,5,10,13235,97112,1180,0.07447
+hard,h1,tomahawkeer/claude-lean flags and env + 4 tools,2,1,9,5,10,2349,27557,779,0.01996
+hard,h1,--safe-mode,2,1,13,5,10,7339,85756,979,0.04774
+hard,h2,normal,2,1,9,5,6,16644,61918,745,0.08023
+hard,h2,"project settings, no MCP",2,1,9,6,10,8232,67357,738,0.04706
+hard,h2,"A + --tools Bash,Edit --disable-slash-commands",2,0,5,2,4,2971,8280,298,0.0157
+hard,h2,normal + claude-lean 0.3.10 settings (web-search hook left out),2,1,6,5,6,11936,50898,587,0.05872
+hard,h2,tomahawkeer/claude-lean flags and env + 4 tools,2,0,4,2,4,679,9395,417,0.00783
+hard,h2,--safe-mode,2,0,5,2,4,5377,29631,393,0.02841
+hard,h3,normal,2,1,20,5,8,18354,90857,2553,0.10805
+hard,h3,"project settings, no MCP",2,1,19,6,8,10028,68300,2379,0.07075
+hard,h3,"A + --tools Bash,Edit --disable-slash-commands",2,1,12,3,6,4408,14320,1517,0.03425
+hard,h3,normal + claude-lean 0.3.10 settings (web-search hook left out),2,1,21,6,8,14235,74152,2542,0.08979
+hard,h3,tomahawkeer/claude-lean flags and env + 4 tools,2,1,11,3,6,2061,14791,1437,0.02411
+hard,h3,--safe-mode,2,1,17,3,6,7144,47499,2041,0.05375
+hard,h1,normal,3,1,12,5,10,17894,118788,1126,0.09473
+hard,h1,"project settings, no MCP",3,1,12,5,10,9374,88094,1140,0.05773
+hard,h1,"A + --tools Bash,Edit --disable-slash-commands",3,1,11,6,12,4864,35811,931,0.03237
+hard,h1,normal + claude-lean 0.3.10 settings (web-search hook left out),3,1,9,5,8,15136,77562,707,0.07539
+hard,h1,tomahawkeer/claude-lean flags and env + 4 tools,3,1,9,5,10,2658,28201,846,0.02193
+hard,h1,--safe-mode,3,1,11,6,10,7720,86408,890,0.04844
+hard,h2,normal,3,1,6,5,6,16475,61914,578,0.07788
+hard,h2,"project settings, no MCP",3,1,7,5,8,8151,48301,693,0.04438
+hard,h2,"A + --tools Bash,Edit --disable-slash-commands",3,0,5,2,4,2971,8280,305,0.01577
+hard,h2,normal + claude-lean 0.3.10 settings (web-search hook left out),3,1,8,5,6,12101,50896,749,0.061
+hard,h2,tomahawkeer/claude-lean flags and env + 4 tools,3,0,4,2,4,679,9395,384,0.0075
+hard,h2,--safe-mode,3,0,5,2,4,5374,29628,385,0.02832
+hard,h3,normal,3,1,18,5,6,18170,61981,2304,0.10193
+hard,h3,"project settings, no MCP",3,1,16,5,6,9475,48348,2071,0.06346
+hard,h3,"A + --tools Bash,Edit --disable-slash-commands",3,1,11,3,6,4275,14309,1372,0.03226
+hard,h3,normal + claude-lean 0.3.10 settings (web-search hook left out),3,1,21,7,10,14370,98426,2648,0.09382
+hard,h3,tomahawkeer/claude-lean flags and env + 4 tools,3,1,17,4,8,2782,21504,2259,0.03588
+hard,h3,--safe-mode,3,1,16,4,6,7570,47760,2129,0.05636
+rivals,fix,normal + claude-lean 0.3.10 settings (web-search hook left out),1,1,10,5,10,15271,102842,649,0.07788
+rivals,fix,tomahawkeer/claude-lean flags and env + 4 tools,1,1,13,9,16,6120,61795,1163,0.04232
+rivals,fix,--safe-mode,1,1,16,9,16,10633,157559,1190,0.07022
+rivals,trace,normal + claude-lean 0.3.10 settings (web-search hook left out),1,1,22,12,12,20209,123890,2402,0.11727
+rivals,trace,tomahawkeer/claude-lean flags and env + 4 tools,1,1,14,7,14,8401,55411,1379,0.05296
+rivals,trace,--safe-mode,1,1,13,7,10,16897,94513,1409,0.09115
+rivals,ops,normal + claude-lean 0.3.10 settings (web-search hook left out),1,1,17,6,10,14317,98724,1817,0.08533
+rivals,ops,tomahawkeer/claude-lean flags and env + 4 tools,1,1,11,5,10,3215,28043,1164,0.02732
+rivals,ops,--safe-mode,1,1,16,6,10,8349,87111,1692,0.05905
+rivals,fix,normal + claude-lean 0.3.10 settings (web-search hook left out),2,1,9,5,10,14890,101831,664,0.0764
+rivals,fix,tomahawkeer/claude-lean flags and env + 4 tools,2,1,8,5,10,4571,33198,660,0.02822
+rivals,fix,--safe-mode,2,1,13,9,16,10403,156961,1146,0.0688
+rivals,trace,normal + claude-lean 0.3.10 settings (web-search hook left out),2,1,22,12,14,21020,156942,2607,0.12587
+rivals,trace,tomahawkeer/claude-lean flags and env + 4 tools,2,1,15,7,14,8430,50554,1497,0.05377
+rivals,trace,--safe-mode,2,1,18,9,14,8496,124975,1954,0.06605
+rivals,ops,normal + claude-lean 0.3.10 settings (web-search hook left out),2,1,16,6,10,14323,98875,1705,0.08425
+rivals,ops,tomahawkeer/claude-lean flags and env + 4 tools,2,1,11,5,10,2959,28597,1171,0.02643
+rivals,ops,--safe-mode,2,1,17,7,12,8383,107410,1810,0.0624
+rivals,fix,normal + claude-lean 0.3.10 settings (web-search hook left out),3,1,16,9,16,16359,180920,1155,0.09511
+rivals,fix,tomahawkeer/claude-lean flags and env + 4 tools,3,1,8,5,10,5198,33858,655,0.03075
+rivals,fix,--safe-mode,3,1,13,8,14,10197,135027,1098,0.0653
+rivals,trace,normal + claude-lean 0.3.10 settings (web-search hook left out),3,1,15,6,10,22493,105293,1517,0.11569
+rivals,trace,tomahawkeer/claude-lean flags and env + 4 tools,3,1,14,7,14,9393,48724,1520,0.05767
+rivals,trace,--safe-mode,3,1,16,10,14,12531,142017,1787,0.08222
+rivals,ops,normal + claude-lean 0.3.10 settings (web-search hook left out),3,1,17,5,10,14679,98892,1713,0.08576
+rivals,ops,tomahawkeer/claude-lean flags and env + 4 tools,3,1,12,6,10,3201,28613,1247,0.02816
+rivals,ops,--safe-mode,3,1,15,6,10,7971,86609,1581,0.05637
+rtk10,fix,"project settings, no MCP",11,1,13,8,14,11774,137345,1091,0.07177
+rtk10,fix,A + RTK 1.4.0 shell hook,11,1,10,6,12,11858,115810,705,0.06609
+rtk10,fix,"project settings, no MCP",12,1,10,6,12,11261,114596,790,0.06443
+rtk10,fix,A + RTK 1.4.0 shell hook,12,1,14,9,16,12420,161971,1157,0.07748
+rtk10,fix,"project settings, no MCP",13,1,14,8,14,11681,137023,1103,0.07148
+rtk10,fix,A + RTK 1.4.0 shell hook,13,1,13,7,14,11530,136857,869,0.06852
+rtk10,fix,"project settings, no MCP",14,1,10,6,12,11734,114621,779,0.06621
+rtk10,fix,A + RTK 1.4.0 shell hook,14,1,14,8,14,12104,138918,1089,0.07323
+rtk10,fix,"project settings, no MCP",15,1,10,6,12,11981,115106,737,0.06683
+rtk10,fix,A + RTK 1.4.0 shell hook,15,1,13,8,14,12335,138987,1095,0.07422
+rtk10,fix,"project settings, no MCP",16,1,13,8,14,12009,138614,1103,0.07296
+rtk10,fix,A + RTK 1.4.0 shell hook,16,1,15,9,16,12060,159971,1150,0.07577
+rtk10,fix,"project settings, no MCP",17,1,13,9,16,12395,161880,1140,0.0772
+rtk10,fix,A + RTK 1.4.0 shell hook,17,1,13,8,14,11772,137333,1099,0.07184
+rtk10,fix,"project settings, no MCP",18,1,10,6,12,11276,114641,793,0.06452
+rtk10,fix,A + RTK 1.4.0 shell hook,18,1,10,6,12,11329,114435,701,0.06379
+rtk10,fix,"project settings, no MCP",19,1,10,6,12,12129,116876,707,0.0673
+rtk10,fix,A + RTK 1.4.0 shell hook,19,1,10,5,10,11470,93828,679,0.06207
+rtk10,fix,"project settings, no MCP",20,1,11,7,14,11464,136813,912,0.06869
+rtk10,fix,A + RTK 1.4.0 shell hook,20,1,11,6,12,12303,117111,849,0.06944
+skillfix,h2,A + 6 tools,1,0,6,3,6,3128,21643,426,0.01895
+skillfix,h2,A + 6 tools + Skill,1,1,7,5,8,12679,23617,785,0.06094
+skillfix,h1,A + 6 tools,1,1,9,5,10,4739,41233,806,0.03116
+skillfix,h1,A + 6 tools + Skill,1,1,11,5,10,13730,49700,1105,0.07096
+skillfix,fix,A + 6 tools,1,1,10,5,10,7617,47569,651,0.04175
+skillfix,fix,A + 6 tools + Skill,1,1,13,8,14,10646,93411,1118,0.06313
+skillfix,h2,A + 6 tools,2,0,5,2,4,2971,13460,350,0.01674
+skillfix,h2,A + 6 tools + Skill,2,1,7,5,8,6679,29580,744,0.03713
+skillfix,h1,A + 6 tools,2,1,9,5,10,4770,41354,801,0.03125
+skillfix,h1,A + 6 tools + Skill,2,1,12,5,10,7841,55828,1153,0.0485
+skillfix,fix,A + 6 tools,2,1,12,8,14,7754,72210,1157,0.04983
+skillfix,fix,A + 6 tools + Skill,2,1,13,9,16,10800,109298,1145,0.06561
+skillfix,h2,A + 6 tools,3,0,5,2,4,2980,13460,375,0.01702
+skillfix,h2,A + 6 tools + Skill,3,1,8,6,10,6649,41836,710,0.0379
+skillfix,h1,A + 6 tools,3,1,8,5,8,5717,32864,801,0.03418
+skillfix,h1,A + 6 tools + Skill,3,1,9,5,10,7805,55590,846,0.04526
+skillfix,fix,A + 6 tools,3,1,11,6,12,7864,60627,766,0.0452
+skillfix,fix,A + 6 tools + Skill,3,1,13,9,16,10806,109306,1153,0.06572
+routine,r0,"project settings, no MCP",1,1,11,5,10,22186,113612,904,0.10917
+routine,r0,A + generated handoff script,1,1,10,5,10,8740,87246,633,0.05003
+routine,r0,"project settings, no MCP",2,1,11,6,12,8857,106296,988,0.05596
+routine,r0,A + generated handoff script,2,1,10,5,10,8725,87044,701,0.05063
+routine,r0,"project settings, no MCP",3,1,11,6,12,8761,106088,956,0.05524
+routine,r0,A + generated handoff script,3,1,10,5,10,22040,113653,745,0.107
+routine,r0,"project settings, no MCP",4,1,10,6,12,8692,106260,884,0.05426
+routine,r0,A + generated handoff script,4,1,9,4,8,21812,80722,613,0.10147
+routine,r0,"project settings, no MCP",5,1,12,6,12,8752,106077,985,0.05549
+routine,r0,A + generated handoff script,5,1,10,5,10,9622,88788,708,0.05447
+trap,ops,normal,21,1,15,5,10,18478,119705,1379,0.09969
+trap,ops,normal + --tools (6 tools),21,1,17,5,10,23918,96013,1904,0.12433
+trap,ops,normal + strict + no skills + 6 tools,21,1,17,6,12,5848,53467,1570,0.04446
+trap,ops,normal,22,1,22,8,14,19470,180522,2141,0.11737
+trap,ops,normal + --tools (6 tools),22,1,14,5,10,22843,93832,1276,0.11354
+trap,ops,normal + strict + no skills + 6 tools,22,1,16,6,12,6064,53966,1642,0.0461
+trap,ops,normal,23,1,17,6,10,19833,121397,1914,0.11063
+trap,ops,normal + --tools (6 tools),23,1,17,6,10,23607,95680,1832,0.12234
+trap,ops,normal + strict + no skills + 6 tools,23,1,16,6,12,5874,53566,1585,0.04473
+trap,ops,normal,24,1,17,6,10,19174,120765,1847,0.10726
+trap,ops,normal + --tools (6 tools),24,1,16,6,10,23320,95299,1735,0.12018
+trap,ops,normal + strict + no skills + 6 tools,24,1,16,6,12,6164,54155,1547,0.04557
+trap,ops,normal,25,1,20,7,12,19522,151223,2067,0.1139
+trap,ops,normal + --tools (6 tools),25,1,18,6,12,24192,124736,1800,0.12727
+trap,ops,normal + strict + no skills + 6 tools,25,1,15,5,10,6009,43195,1415,0.04253
