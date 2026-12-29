@@ -1,0 +1,59 @@
+# Publishes to PyPI with Trusted Publishing: no API token or password is stored anywhere.
+# Runs only when a GitHub Release is published. The tag must be "v" + the version in pyproject.toml.
+name: Publish to PyPI
+on:
+  release:
+    types: [published]
+permissions: {}
+jobs:
+  build:
+    name: Test and build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Stop if the tag and the package version differ
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::The release tag does not match the package version (expected v$version)"
+            exit 1
+          fi
+      - name: Test the single-file scripts
+        run: for t in tests/test_*.py; do python "$t" || exit 1; done
+      - run: python -m pip install build==1.6.1 twine==7.0.0
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - name: Test the command installed from the wheel
+        run: |
+          python -m venv "$RUNNER_TEMP/wheel"
+          "$RUNNER_TEMP/wheel/bin/python" -m pip install dist/*.whl
+          "$RUNNER_TEMP/wheel/bin/python" tests/installed.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+  publish:
+    name: Upload to PyPI
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: pypi
+      url: https://pypi.org/project/claude-startup-check/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

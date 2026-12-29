@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "claude-startup-check"
+version = "0.1.0"
+description = "Compare how many tokens Claude Code loads at startup under a few settings, without a model call."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "capmasa" }]
+requires-python = ">=3.8"
+dependencies = []
+keywords = ["claude", "claude-code", "tokens", "context", "startup", "mcp", "skills", "cli", "cron"]
+# Python versions and systems listed here are the ones CI runs.
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Natural Language :: English",
+  "Natural Language :: Japanese",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Software Development",
+  "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/capmasa/claude-startup-check"
+Source = "https://github.com/capmasa/claude-startup-check"
+Issues = "https://github.com/capmasa/claude-startup-check/issues"
+Changelog = "https://github.com/capmasa/claude-startup-check/blob/main/CHANGELOG.md"
+
+[project.scripts]
+claude-startup-check = "claude_startup_check.cli:main"
+
+# The three scripts stay single files at the repository root, so they can be downloaded and run alone.
+[tool.hatch.build.targets.wheel]
+core-metadata-version = "2.4"
+packages = ["claude_startup_check"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"startup.py" = "claude_startup_check/startup.py"
+"wakecheck.py" = "claude_startup_check/wakecheck.py"
+"repeat.py" = "claude_startup_check/repeat.py"
+
+# An allowlist: benchmark data, demo sessions and docs stay out of the package.
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
+only-include = ["claude_startup_check", "startup.py", "wakecheck.py", "repeat.py", "tests", "CHANGELOG.md"]
