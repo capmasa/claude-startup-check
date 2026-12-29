@@ -21,6 +21,8 @@ class T(unittest.TestCase):
     def one(s,*e,**k):
         G=s.g(list(e),**k);s.assertEqual(len(G),1);return G[0]['res'],G[0]['why']
     def test_idle(s):s.assertEqual(s.one(A(),comp(55),req(120,30000,20000,'b')),('idle',None))
+    def test_summary_applied_on_return(s):
+        c=comp(119);c['compactMetadata']['precomputed']=True;s.assertEqual(s.one(A(),c,req(120,30000,20000,'b')),('idle',None))
     def test_manual_or_late_is_not_idle(s):
         for c in(comp(55,'manual'),comp(119)):s.assertEqual(s.one(A(),c,req(120,30000,20000,'b'))[0],'other')
     def test_rewrite_none_found(s):s.assertEqual(s.one(A(),COLD),('rewrote',None))

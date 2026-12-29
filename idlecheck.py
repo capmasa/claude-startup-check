@@ -26,7 +26,7 @@ def read(root,since):
             except (ValueError,KeyError,TypeError,AttributeError):continue
             if d.get('isSidechain'):continue
             if d.get('subtype')=='compact_boundary':
-                k='c'+str(d.get('uuid') or t);ev[k]=dict(t=t,kind='compact',auto=(d.get('compactMetadata') or {}).get('trigger')=='auto')
+                k='c'+str(d.get('uuid') or t);ev[k]=dict(t=t,kind='compact',auto=(d.get('compactMetadata') or {}).get('trigger')=='auto',pre=(d.get('compactMetadata') or {}).get('precomputed') is True)
             elif d.get('type')=='assistant':
                 m=d.get('message') or {};u=m.get('usage') or {};w=u.get('cache_creation_input_tokens') or 0
                 ctx=(u.get('input_tokens') or 0)+w+(u.get('cache_read_input_tokens') or 0)
@@ -69,8 +69,8 @@ def gaps(sessions,since,min_gap,min_tok,pw):
         for e in ev:
             if e['kind']=='compact':comp.append(e);continue
             if last and last['end']>=since and e['t']-last['end']>=timedelta(minutes=min_gap) and last['ctx']>=min_tok:
-                mins=[((c['t']-last['end']).total_seconds()/60,c['auto']) for c in comp]
-                if any(x and IDLE[0]<=m<=IDLE[1] for m,x in mins):res,why='idle',None
+                # the terminal compacts at about 55 minutes; VS Code and the desktop app can apply a summary made in the meantime later
+                if any(c['pre'] or c['auto'] and IDLE[0]<=(c['t']-last['end']).total_seconds()/60<=IDLE[1] for c in comp):res,why='idle',None
                 elif comp:res,why='other',None
                 elif e['w']*2>=last['ctx']:res,why='rewrote',reason(last,pw)
                 else:res,why='kept',None
