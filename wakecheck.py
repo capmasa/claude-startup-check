@@ -65,7 +65,8 @@ def report(name):
     e=[x for x in S if not x['did']];w=[x for x in S if x['did']];k=[x for x in S if not x['would']];m=[x for x in k if x['did']]
     print(f"graded in shadow mode: {len(S)}\n  idle runs {len(e)}/{len(S)}, of which the check would skip {len(k)-len(m)}/{len(e)}\n  runs with work {len(w)}/{len(S)}, of which the check would MISS {len(m)}/{len(w)}")
     if w and not m:print(f"  no miss seen; with {len(w)} working runs the true miss rate can still be up to about {min(100,100*(1-.05**(1/len(w)))):.0f}% (95%)")
-if __name__=='__main__':
-    if len(sys.argv)>3 and sys.argv[1]=='run':sys.exit(run(sys.argv[2],sys.argv[3:]))
-    if len(sys.argv)==3 and sys.argv[1]=='report':report(sys.argv[2])
-    else:sys.exit(__doc__)
+def main(a):
+    if len(a)>2 and a[0]=='run':return run(a[1],a[2:])
+    if len(a)==2 and a[0]=='report':return report(a[1])
+    sys.exit(__doc__)
+if __name__=='__main__':sys.exit(main(sys.argv[1:]))

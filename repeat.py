@@ -137,8 +137,7 @@ def analyze(paths):
       '続けて行う手順（3セッション以上）':[dict(手順=' → '.join(g),回数=v,セッション数=len(sq[g])) for g,v in sorted(seqs.items(),key=lambda x:(-len(sq[x[0]]),-x[1])) if len(sq[g])>=3][:12]}
 EN={'集計':'Totals','単独の作業':'Single steps','続けて行う手順（3セッション以上）':'Sequences seen in 3+ sessions','行':'lines','読めない行':'unreadable lines','読めないファイル':'unreadable files','重複した記録':'duplicate records','セッション':'sessions','道具の呼び出しがあるセッション':'sessions with tool calls','道具の呼び出し':'tool calls','結果のない呼び出し':'calls without a result','解析できないコマンド':'commands not parsed','検査のまとめ行がある結果':'results with a test summary line','うち失敗あり':'  of those, showing a failure','失敗したのにエラー扱いでない':'  failure shown but not flagged as an error','検査の実行':'check commands (test, lint, typecheck, build)','検査をパイプでつないだ':'  piped into another command','パイプでpipefailなし':'  piped without pipefail','同じ検査の再実行（編集なし）':'same check rerun, no edit in between','同じ検査の再実行（編集あと）':'same check rerun after an edit','種類':'kind','回数':'count','セッション数':'sessions','結果のKB':'result_KB','手順':'steps'}
 def en(x): return {EN.get(k,k):en(v) for k,v in x.items()} if isinstance(x,dict) else [en(v) for v in x] if isinstance(x,list) else x
-def main():
-    a=sys.argv[1:];
+def main(a):
     if not a or a[0].startswith('-'): sys.exit(__doc__)
     o=lambda k,d:int(a[a.index(k)+1]) if k in a else d
     lim=time.time()-o('--days',7)*86400
@@ -155,6 +154,7 @@ def main():
         print('\n■',s)
         for x in (v.items() if isinstance(v,dict) else v): print(' ',': '.join(map(str,x)) if isinstance(x,tuple) else '  '.join(f'{p}={q}' for p,q in x.items()))
     print('\nNote: result size is not tokens or cost. A rerun with no edit may follow a change this script cannot see (your editor, another terminal), so not all of them are waste.' if '--ja' not in a else '\n注意: 結果の大きさはトークン数でも課金額でもない。「編集なしの再実行」は見えない変更（別の端末やエディタ）を含むので、すべてが無駄とは限らない。')
-if __name__=='__main__':
-    try: main()
+def cli(a):
+    try: main(a)
     except (OSError,ValueError,IndexError) as e: sys.exit('Stopped: '+type(e).__name__+' (details hidden because they can contain file names)')
+if __name__=='__main__': cli(sys.argv[1:])
