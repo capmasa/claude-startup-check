@@ -79,6 +79,14 @@ When it does skip, it is careful: a check that fails or times out starts the age
 
 macOS and Linux, Python 3.8+. The script itself sends nothing, and its own log holds times, decisions, exit codes and hashes, no text. Your agent's answer is printed as usual, so it may end up in cron mail or logs you set up. Nobody outside has tried it yet: [tell us if it was wrong or useless](https://github.com/capmasa/claude-startup-check/issues/new).
 
+## Came back after an hour and it got expensive? `idlecheck.py`
+
+After more than an hour away, your next message can write the whole conversation to the prompt cache again. Idle compaction should prevent that for long conversations, but when it doesn't run, nothing tells you why. `idlecheck.py` counts how often it ran, how often it didn't, and lists possible reasons. Read-only, counts only. What it can and can't tell: **[docs/idlecheck.md](docs/idlecheck.md)**.
+
+## Using Codex too?
+
+These scripts read Claude Code only. For Codex CLI, see [why it shows millions of input tokens for a short session](https://capmasa.github.io/one-question-tools/codextokens?utm_source=ghstartup), with three numbers to check in your own session.
+
 ## Also here: `repeat.py`
 
 Counts checks piped into `tail` or `grep` without `pipefail` in your local history, and steps that repeat across sessions. Read-only, counts only. `python3 repeat.py demo` shows it on synthetic data. Counts are estimates: it cannot see edits made outside Claude Code, and it does not read subagent transcripts.
